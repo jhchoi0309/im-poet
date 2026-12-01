@@ -1,20 +1,20 @@
 {
   "name": "im-poet",
-  "revised_on": "2026-11-22",
+  "revised_on": "2026-12-01",
   "schema_version": 1,
   "sha256": {
-    "SKILL.md": "6aa295371f8704b0c61f04a01ae811f61aeacc98f19309f10268f479e7eca7ad",
+    "SKILL.md": "7f146a90eccfd1084e498a41c2b1b93e5691e5ef531cc3c7c793b95eee633fe6",
     "agents/openai.yaml": "4ae4f827b0923592a9c84eb648057dc398afd66e09ed1b9fe35f3316330778a2",
     "references/craft.md": "523892e63db30904f7a0575cdb3b530b142c66b0a264cc6dccc2943bbefe49f0",
     "references/editorial-evaluation-2026.md": "0cc83c1a2eb9c56f0b38d2ff8ad62bb0d2ae7a0f6c93c7e106ca9f080c59766b",
     "references/editorial-judgment.md": "482465a2dd056af98297919cff1920d60b90c6ba01a9f6743a86c8c03098ed99",
     "references/endings.md": "dcb9b12503307404e5061c333a1816e9fc36d467547c17284ec8548c1bfa7f5b",
     "references/examples.md": "9cb898666771e24e19d5884d6073580a1ad0422d693733aabbb86149c320bc4b",
-    "references/genres.md": "11a1e08948dc76e5cc9ce4495b7957d6e4efc9e8e1fc3dfb22c17ca59427afd2",
+    "references/genres.md": "696d3d0fd466cd071643f5c9af7ef1fffad291c943e775b6937973413e18b9ac",
     "references/literary-design.md": "8a366a1af701569c912a8581c53fa23f6107363bc6d5a05add5c7ef737c70fb4",
     "references/project-comparison-0.7.0.md": "330645f32b35eb91ebe080a5304013569314cb8f57cb819af8682004d18ed377",
     "references/project-sources-0.7.0.json": "4eeca17c1c927830277e829d818702dcf78fbc4c017f99628dd1c2b3b8a799b4",
-    "references/quality-review.md": "38dcb5b3be7ba8d92aed96127a7d8c0fe75d58d9852aaaafc7f2733712551083",
+    "references/quality-review.md": "986e545416f00aeb2e0c7ed4f119515ffa26c3475bc7d136367e612809ce0e3f",
     "references/recasting.md": "8074ad51b6e9eb39ebf26017c1644d15dea824daddeb623eaf32eddb85d13c65",
     "references/research-0.8.0.md": "5b73dbdd7eed7874d7f91f4ac8207bdca0d9a3463b8dc502ec598855e2a489c0",
     "references/research-2026-11-14.md": "461527b5aeea9ceb71a4a6deb6d785240c0705d9450ef24dc86c9ecac76ad6ec",
@@ -30,5 +30,5 @@
     "scripts/count_text.py": "4b954968cd48ff9ada919fb687cfe2ec9d0d650bd83a128debc009059d826b10",
     "scripts/review_rewrite.py": "588912486e37bee202330eff2ffc152966ff24045c4814c6b907b4dc1b8e53b2"
   },
-  "version": "0.8.2.2"
+  "version": "0.8.2.3"
 }

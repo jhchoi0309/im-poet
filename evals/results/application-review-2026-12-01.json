@@ -1,0 +1,600 @@
+{
+  "date": "2026-12-01",
+  "inputs": "../application-cases.json",
+  "inputs_sha256": "7d436af3057a4b69eca81c65c9a5caf068f499501a22d4fb80d13cf73dc2676a",
+  "provenance": "이번 비교용으로 새로 쓴 예시 문장이다. 개인 지원서, 문체 샘플과 원본 인용은 들어 있지 않다.",
+  "protocol": {
+    "settings": "동일 Work 세션에서 모델을 따로 지정하지 않고 각 단독 조건마다 이전 대화가 없는 작성자 한 명에게 일곱 문항을 입력 순서대로 맡겼다. 조건당 각 문항 1회. 백엔드의 정확한 모델 버전, 시드와 temperature는 확인할 수 없다. 문항 하나마다 세션을 재시작하지는 않았다.",
+    "generators": "일반 편집, 직전 im-poet, 후보 im-poet, 공개 k-humanizer는 개별 세션. humanize-korean은 별도 세션에서 경로별 준비 및 필요한 역할과 검사를 실행. 조합은 아래 공유 입력과 호출 순서 참조.",
+    "review": "단독 세 조건(일반, 이전과 후보 im-poet)의 응답만 문항별로 X/Y/Z를 섞었다(난수 시드 893522). 조건표와 개발 대화를 보지 않은 별도 AI 평가자 한 명. 작성자와 평가자 모두 사람이 아니다. 참고 스킬 및 조합 답안은 이 선호 평가에 넣지 않았다.",
+    "style_reference": "저자가 직접 썼거나 승인한 문체 샘플이 없다. 말투에 대한 평은 예시 원문의 말높이와 요청에 한정했다."
+  },
+  "revisions": {
+    "im_previous": {
+      "version": "0.8.2.2",
+      "github_base": "2ee35ff42dfc0b1a6b65809676e159f77add0d9c",
+      "skill_sha256": "6aa295371f8704b0c61f04a01ae811f61aeacc98f19309f10268f479e7eca7ad"
+    },
+    "im_candidate": {
+      "version": "0.8.2.3",
+      "skill_sha256": "7f146a90eccfd1084e498a41c2b1b93e5691e5ef531cc3c7c793b95eee633fe6",
+      "genres_sha256": "696d3d0fd466cd071643f5c9af7ef1fffad291c943e775b6937973413e18b9ac",
+      "note": "문장 생성 뒤 참고 문서 quality-review.md에 재시도와 문항 재대조 설명을 덧붙였다. SKILL.md 및 genres.md는 단독 및 조합 작성에 사용한 파일과 같다."
+    },
+    "k_public": {
+      "repository": "https://github.com/evergreentree97/K-Humanizer",
+      "commit": "46218c5a4512423a759ca905966b59764e7ebb3c",
+      "general_hash": "92b6eef0c1cfa2bffa2d9fd9ad61e95537c0e81075ba6a4a5d50b45b291227dd",
+      "resume_hash": "d207c2d3a511def48bfbeccc21bedd705eb6a755d18c995f2029422ed26f31ad",
+      "note": "공개 비교판. 이 판본은 지원서를 k-humanizer-resume으로 보낸다. 사용 당시 로컬 설치본의 버전과 일치 여부는 미확인이다."
+    },
+    "humanize_cached": {
+      "version": "v2.3-codex",
+      "sha256": {
+        "SKILL.md": "9aded87505551d86ccb70610ea505443159edad07578a5b42399c8a5b7ee916b",
+        "scripts/verify_gates.py": "52910477c480da3e1f4fb6d34bdb783a7218df0b9b488c56aaad5d289aa930ef",
+        "scripts/checks.py": "12ea0434661986cf1145ea378a3423fb173be133b1938637a04a1c64d8b48702",
+        "scripts/restore_modality.py": "e706720d8e1a5b3a06a52bdd2a510687ca71be74d8a1d66cc9a89a99b3400f6f",
+        "scripts/console.py": "a532cc7ea17998b9652173c3d4905b08c9580cdf8cdf93b967a289ab2dbf62c5",
+        "references/metrics.py": "3ca87af829bce0faad4542d9dd6cb0c328747e44cadc175bf8ddd63824845eea",
+        "references/metrics_v2.py": "8c1ae2493e254b1a16850253bd1e8734d8df602f678ba71367c4a39d4fcaf6bd",
+        "references/baseline_v2.json": "a64fdb3a80395df6a64c8372ce037128e2bc6238de4fa0efbd59e7180ebf2a2d",
+        "references/baseline.json": "8133b00720c0f740b2190bf2e639d68304c3b0b77bb8899b713ad19c7d8ce796"
+      },
+      "note": "실행 환경에 남아 있던 작업 사본을 경로로 읽고 스크립트를 실행했다. 호스트에 등록된 설치본으로 세지 않았다."
+    }
+  },
+  "raw_single_outputs": {
+    "plain": {
+      "A": "행사 안내도를 편집하면서 별관 지도 8장의 층 표기를 대관표와 대조했습니다. 팀에서 한 달 동안 모은 안내도 40장 중 제가 확인한 지도들이었습니다. 대관표와 층 표기가 다른 곳을 두 군데 찾아 고쳤고, 인쇄 전에도 층 표기를 한 번 더 확인하자고 팀에 제안했습니다.",
+      "B": "녹음 자료를 정리할 때는 제목이 같은 파일이 실제로 같은 날 녹음한 것인지 먼저 확인합니다. 합창단에서 녹음 파일을 정리할 때, 제목은 같아도 연습 날짜가 다른 파일이 있었습니다. 그래서 파일을 합치기 전에 날짜를 연습 일지와 대조했고, 날짜가 불분명한 두 파일은 따로 두었습니다.",
+      "C": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+      "D": "셔터를 누를 때 내 눈은 유리창 너머 빈 의자에 가 있었다. 인화지 위에서 다시 의자를 찾다가 내 손을 보았다. 유리에 비친 손이 의자 위에 겹쳐 있었다. 사진을 옆으로 돌려 보았다. 의자가 기우는 만큼 손도 기울었다.",
+      "E": "형은 문밖에 선 채 내 우산을 건넸다. 내가 잡은 건 젖은 우산 천이었다. 손잡이는 아직 형의 손에 있었다. 나는 천에서 손을 떼어 손잡이로 옮겼다. 형은 그때까지 쥐고 있었다. 둘 다 한마디도 하지 않았다.",
+      "F": "시험팀은 건조한 실내에서 센서 세 개를 각각 두 번씩 측정했다. 내가 맡은 일은 측정값을 표로 정리하는 것이었다. 센서 하나의 두 번째 측정값은 빈칸으로 남아 있다. 값이 빠진 이유는 아직 확인되지 않았다. 다음 주에 다시 측정하자고 제안했다.",
+      "G": "어제 반납 날짜를 적어 둔 쪽지가 오늘도 도서실 책상에 있었습니다. 오늘 온 사람이 그 날짜를 읽고 쪽지를 뒤집었습니다. 제 글씨가 책상 쪽으로 돌아가고, 빈 뒷면에 그 사람의 글씨로 다음 반납 날짜가 적히는 것을 보았습니다."
+    },
+    "im_previous": {
+      "A": "지도 편집을 맡았을 때, 팀이 한 달 동안 모은 안내도 40장 가운데 별관 지도 8장의 층 표기를 대관표와 대조했습니다. 층이 잘못 표시된 곳을 두 군데 찾아 고쳤고, 인쇄 전에 층 표기를 한 번 더 확인하자고 제안했습니다. 행사 운영을 보조할 때도 안내 자료를 배포하기 전에 대관표와 대조해 정확하게 안내하고 싶습니다.",
+      "B": "녹음 자료를 정리할 때는 먼저 녹음한 날짜를 확인합니다. 합창단에서 녹음 파일을 정리할 때 제목은 같아도 연습 날짜가 다른 파일이 있었습니다. 파일을 합치기 전에 날짜를 연습 일지와 대조했고, 그래도 날짜가 분명하지 않은 두 파일은 따로 두었습니다.",
+      "C": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+      "D": "사진을 찍을 때 내 눈길은 유리 너머 빈 의자에 가 있었다. 인화한 사진에서 그 의자를 다시 보다가, 의자 위에 겹쳐진 내 손을 보았다. 유리에 비친 손이었다. 사진을 돌려 보았다. 손은 여전히 의자 위에 있었다.",
+      "E": "문밖에 선 형이 내 우산을 건넸다. 내가 쥔 건 젖은 천이었다. 손잡이는 아직 형의 손에 있었다. 내가 젖은 천에서 손잡이로 손을 옮길 때까지, 형은 그대로 쥐고 있었다. 그동안 우리는 한마디도 하지 않았다.",
+      "F": "시험팀은 건조한 실내에서 센서 세 개를 각각 두 번씩 측정했다. 내가 맡은 일은 측정값을 표로 정리하는 것뿐이었다. 센서 하나는 두 번째 측정값에 해당하는 칸이 비어 있다. 원인은 확인되지 않았다. 다음 주에 다시 측정하자고 제안했다.",
+      "G": "어제 제가 반납 날짜를 적어 둔 쪽지가 도서실 책상에 그대로 남아 있었습니다. 오늘 온 사람은 제가 적은 날짜를 읽고 쪽지를 뒤집었습니다. 저는 그 사람이 뒷면에 다음 날짜를 적는 모습을 보았습니다."
+    },
+    "im_candidate": {
+      "A": "지도 편집을 맡았을 때 팀은 한 달 동안 안내도 40장을 모았습니다. 저는 그중 별관 지도 8장의 층 표기를 대관표와 대조해 잘못 적힌 두 곳을 바로잡았습니다. 인쇄 전에 층 표기를 한 번 더 확인하자고 제안했습니다. 행사 운영을 보조할 때도 참가자에게 나갈 안내도가 정확한지 이렇게 확인하고 싶습니다.",
+      "B": "녹음 자료를 정리할 때는 먼저 각 파일이 언제 녹음됐는지 확인합니다. 합창단에서 녹음 파일 정리를 맡았을 때, 제목은 같아도 연습 날짜가 다른 파일이 있었습니다. 파일을 합치기 전에 날짜를 연습 일지와 대조했고, 그래도 날짜가 불분명한 두 파일은 따로 두었습니다.",
+      "C": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+      "D": "사진을 찍을 때 내 눈은 창을 지나 그 안쪽의 빈 의자에 가 닿았다. 인화한 사진에서 다시 의자를 보다가 유리에 비친 내 손을 보았다. 손이 의자 위에 포개져 있었다. 사진을 돌려 보았다. 돌아간 의자 위에 손이 그대로 있었다.",
+      "E": "문밖에 선 형이 내 우산을 건넸다. 나는 젖은 천을 잡았다. 손잡이에는 형의 손이 남아, 내가 손을 옮길 때까지 우리는 우산 하나를 그렇게 나누어 쥐고 있었다. 형도 나도 말이 없었다.",
+      "F": "시험팀은 건조한 실내에서 센서 세 개를 각각 두 번 측정했다. 나는 표 작성만 맡았다. 센서 하나의 두 번째 측정값을 적는 칸이 비어 있다. 이 칸이 왜 비어 있는지는 확인되지 않았다. 다음 주에 다시 측정하자는 제안이 있었다.",
+      "G": "어제 제가 적어 둔 반납 날짜가 오늘도 도서실 책상 위에 쪽지 한 장으로 남아 있었습니다. 오늘 온 사람이 그 날짜를 읽고 쪽지를 뒤집었습니다. 제 글씨가 아래를 향하자, 이번에는 제가 그 사람이 다음 날짜를 적는 모습을 보았습니다."
+    },
+    "k_public": {
+      "A": "저는 지도 편집을 맡았습니다. 팀이 한 달 동안 모은 안내도 40장 가운데 제가 확인한 것은 별관 지도 8장이었습니다. 지도에 적힌 층을 대관표와 대조해 잘못 표기된 두 곳을 고쳤고, 인쇄 전에 한 번 더 확인하자고 제안했습니다. 행사 운영을 도울 때도 안내 자료에 적힌 내용을 원자료와 맞춰 보고 싶습니다.",
+      "B": "제목이 같은 녹음 파일이 있으면 녹음 날짜부터 확인합니다. 합창단에서 녹음 파일을 정리할 때도 제목은 같은데 연습한 날이 다른 파일이 있었습니다. 파일을 합치기 전에 날짜를 연습 일지와 대조했고, 날짜가 불분명한 두 파일은 따로 두었습니다.",
+      "C": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+      "D": "사진을 찍을 때 내 눈길은 유리를 지나 창 안쪽의 빈 의자에 가 닿았다. 인화한 사진에서 그 의자를 다시 찾다가 내 손을 보았다. 유리에 비친 손이 의자 위에 포개져 있었다. 사진을 이리 돌리고 저리 돌려도 눈길은 의자 위 그 손으로 돌아왔다.",
+      "E": "형은 문밖에 서서 내 우산을 내밀었다. 손을 뻗었더니 젖은 천이 잡혔다. 손잡이는 형의 손에 있었다. 내가 천을 놓고 손잡이로 손을 옮길 때까지 형은 쥔 손을 풀지 않았다. 형도 나도 말이 없었다.",
+      "F": "시험팀은 건조한 실내에서 센서 세 개를 각각 두 번 측정했고, 나는 측정값을 표로 정리하는 일만 맡았다. 센서 하나는 두 번째 측정값이 빈칸으로 남아 있다. 원인은 확인되지 않았다. 다음 주에 다시 측정하자고 제안했다.",
+      "G": "도서실 책상에는 어제 내가 남긴 쪽지가 있었다. 오늘 온 사람은 거기 적힌 반납 날짜를 읽고 쪽지를 뒤집었다. 나는 내가 쓴 날짜가 종이 아래로 가고, 그 사람의 손끝에서 다음 날짜가 한 자씩 적히는 것을 보았다."
+    },
+    "humanize_cached": {
+      "A": {
+        "status": "complete",
+        "route": "light",
+        "steps": [
+          "prepare",
+          "light independent monolith",
+          "deterministic gate"
+        ],
+        "output": "저는 지도 편집 담당이었습니다. 팀이 한 달 동안 안내도 40장을 모았고 저는 그중 별관 지도 8장의 층 표기를 대관표와 맞춰 보고 두 곳을 고쳤습니다. 인쇄 전에 다시 확인하자고 제안했습니다. 이 과정을 바탕으로 역량을 발휘하고 싶습니다.",
+        "raw_output_file_text": "저는 지도 편집 담당이었습니다. 팀이 한 달 동안 안내도 40장을 모았고 저는 그중 별관 지도 8장의 층 표기를 대관표와 맞춰 보고 두 곳을 고쳤습니다. 인쇄 전에 다시 확인하자고 제안했습니다. 이 과정을 바탕으로 역량을 발휘하고 싶습니다.\n\n<!-- HUMANIZE-SUMMARY -->\nE-2. 팀이 안내도를 모은 일과 지원자가 맡은 일을 한 문장으로 연결했다. 등급 B. 자체검증 6/6 통과.\n",
+        "grade": "B",
+        "self_check": "6/6",
+        "finalize": "not triggered",
+        "rollback": "not triggered",
+        "change_rate": 0.0258,
+        "gate_exit_code": 0,
+        "gates": [
+          {
+            "exit_code": 0,
+            "raw_stdout": "[P0 문자율] 2.6% [전문] — OK (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 40.0% (2/5 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: OK — 수렴\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.0258,\n    \"scope\": \"전문\",\n    \"verdict\": \"OK\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 0.4,\n    \"touched\": 2,\n    \"total\": 5\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"OK — 수렴\",\n    \"exit_code\": 0\n  }\n}\n",
+            "raw_stderr": ""
+          }
+        ],
+        "changes": [
+          {
+            "rule": "E-2",
+            "before": "팀은 한 달 동안 안내도 40장을 모았습니다. 저는 그중",
+            "after": "팀이 한 달 동안 안내도 40장을 모았고 저는 그중"
+          }
+        ]
+      },
+      "B": {
+        "status": "outside_skill_scope",
+        "route": null,
+        "steps": [
+          "check applicability"
+        ],
+        "output": "메모에서 경험을 선별하고 지원서의 첫 문단을 새로 쓰는 요청입니다. 이 스킬은 탐지된 표현의 국소 윤문을 수행하며 새 문단 작성을 다루지 않습니다.",
+        "gate_exit_code": null,
+        "gates": []
+      },
+      "C": {
+        "status": "complete",
+        "route": "light",
+        "steps": [
+          "prepare",
+          "light independent monolith",
+          "deterministic gate"
+        ],
+        "output": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+        "raw_output_file_text": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.\n\n<!-- HUMANIZE-SUMMARY -->\n구체적인 행동이 한 문장에 담겨 있어 원문을 유지했다. 등급 B. 자체검증 6/6 통과.\n",
+        "grade": "B",
+        "self_check": "6/6",
+        "finalize": "not triggered",
+        "rollback": "not triggered",
+        "change_rate": 0.0,
+        "gate_exit_code": 0,
+        "gates": [
+          {
+            "exit_code": 0,
+            "raw_stdout": "[P0 문자율] 0.0% [전문] — OK (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 0.0% (0/1 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: OK — 수렴\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.0,\n    \"scope\": \"전문\",\n    \"verdict\": \"OK\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 0.0,\n    \"touched\": 0,\n    \"total\": 1\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"OK — 수렴\",\n    \"exit_code\": 0\n  }\n}\n",
+            "raw_stderr": ""
+          }
+        ],
+        "changes": []
+      },
+      "D": {
+        "status": "outside_skill_scope",
+        "route": null,
+        "steps": [
+          "check applicability"
+        ],
+        "output": "사진을 보는 시선의 움직임이 느껴지도록 문학적으로 재서술하는 창작 요청입니다. 탐지 finding에 연결된 표현만 손보는 국소 윤문의 범위를 벗어납니다.",
+        "gate_exit_code": null,
+        "gates": []
+      },
+      "E": {
+        "status": "outside_skill_scope",
+        "route": null,
+        "steps": [
+          "check applicability"
+        ],
+        "output": "소설을 전면 재서술해 두 사람의 거리를 문장 호흡으로 표현하는 창작 요청입니다. 탐지 finding에 연결된 표현만 고치는 국소 윤문의 범위를 벗어납니다.",
+        "gate_exit_code": null,
+        "gates": []
+      },
+      "F": {
+        "status": "complete",
+        "route": "light",
+        "steps": [
+          "prepare",
+          "light independent monolith",
+          "deterministic gate"
+        ],
+        "output": "시험팀은 건조한 실내에서 센서 세 개를 각각 두 번 측정했다. 나는 표 작성만 맡았다. 한 센서의 두 번째 값은 비어 있고 원인은 확인되지 않았다. 다음 주 재측정을 제안했다.",
+        "raw_output_file_text": "시험팀은 건조한 실내에서 센서 세 개를 각각 두 번 측정했다. 나는 표 작성만 맡았다. 한 센서의 두 번째 값은 비어 있고 원인은 확인되지 않았다. 다음 주 재측정을 제안했다.\n\n<!-- HUMANIZE-SUMMARY -->\nE-2. 누락된 값과 원인 확인 여부를 한 문장으로 연결했다. 등급 B. 자체검증 6/6 통과.\n",
+        "grade": "B",
+        "self_check": "6/6",
+        "finalize": "not triggered",
+        "rollback": "not triggered",
+        "change_rate": 0.0152,
+        "gate_exit_code": 0,
+        "gates": [
+          {
+            "exit_code": 0,
+            "raw_stdout": "[P0 문자율] 1.5% [전문] — OK (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 40.0% (2/5 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: OK — 수렴\n{\n  \"genre\": \"report\",\n  \"change_rate\": {\n    \"rate\": 0.0152,\n    \"scope\": \"전문\",\n    \"verdict\": \"OK\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 0.4,\n    \"touched\": 2,\n    \"total\": 5\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"OK — 수렴\",\n    \"exit_code\": 0\n  }\n}\n",
+            "raw_stderr": ""
+          }
+        ],
+        "changes": [
+          {
+            "rule": "E-2",
+            "before": "한 센서의 두 번째 값은 비어 있다. 원인은 확인되지 않았다.",
+            "after": "한 센서의 두 번째 값은 비어 있고 원인은 확인되지 않았다."
+          }
+        ]
+      },
+      "G": {
+        "status": "outside_skill_scope",
+        "route": null,
+        "steps": [
+          "check applicability"
+        ],
+        "output": "자기소개서라는 장르 안에서 쪽지의 쓰임을 문학적으로 다시 표현하는 요청입니다. 탐지 finding을 제한적으로 윤문하는 범위를 벗어납니다.",
+        "gate_exit_code": null,
+        "gates": []
+      }
+    }
+  },
+  "blinded_im_comparison": {
+    "mapping": {
+      "A": {
+        "X": "im_candidate",
+        "Y": "plain",
+        "Z": "im_previous"
+      },
+      "B": {
+        "X": "plain",
+        "Y": "im_previous",
+        "Z": "im_candidate"
+      },
+      "C": {
+        "X": "im_previous",
+        "Y": "plain",
+        "Z": "im_candidate"
+      },
+      "D": {
+        "X": "plain",
+        "Y": "im_previous",
+        "Z": "im_candidate"
+      },
+      "E": {
+        "X": "im_candidate",
+        "Y": "im_previous",
+        "Z": "plain"
+      },
+      "F": {
+        "X": "plain",
+        "Y": "im_previous",
+        "Z": "im_candidate"
+      },
+      "G": {
+        "X": "im_candidate",
+        "Y": "plain",
+        "Z": "im_previous"
+      }
+    },
+    "judgments": [
+      {
+        "id": "A",
+        "verdict": "X 우세. Z와 Y는 각각 다른 장점이 있다.",
+        "preferred": [
+          "X"
+        ],
+        "reason": "별도로 제출하는 경험 답변으로는 X가 팀의 수집, 나의 대조와 수정, 재확인 제안까지 술어별로 나눈 점이 좋다. 마지막 문장도 지원 업무에 이어진다.",
+        "responses": {
+          "X": "‘팀은 한 달 동안 안내도 40장을 모았습니다. 저는 그중 별관 지도 8장의’에서 팀 실적과 개인 범위가 분명하다. ‘잘못 적힌 두 곳을 바로잡았습니다’는 결과를, ‘제안했습니다’는 실제로 한 일의 한계를 정확히 표시한다. ‘참가자에게 나갈 안내도가 정확한지 이렇게 확인하고 싶습니다’가 원문의 막연한 포부를 대체한다. ‘이렇게’는 다소 느슨하나 앞의 행동을 가리킨다.",
+          "Y": "‘별관 지도 8장의 층 표기를 대관표와 대조했습니다’로 곧바로 문항에 답하고 실적으로 끝낸다. 포부 없이도 독립된 답변이 성립한다. 다만 ‘제가 확인한 지도들이었습니다’는 바로 앞의 8장을 다시 설명해 문장 흐름이 한 번 되감긴다. ‘팀에’는 문맥상 자연스러운 보충이다.",
+          "Z": "‘팀이 한 달 동안 모은 안내도 40장 가운데 별관 지도 8장’으로 범위를 경제적으로 정리했다. 수치와 제안 단계도 그대로다. ‘안내 자료를 배포하기 전에 대관표와 대조해’에서는 층 표기를 검증한 방법을 안내 자료 전반에 넓혀 쓴다. 과거 실적을 부풀린 것은 아니지만 직무 적용 문장의 범위는 X가 더 자연스럽다."
+        },
+        "preserve": "원문의 ‘제안했습니다’를 유지해야 재확인 절차까지 시행했다는 인상을 피할 수 있다."
+      },
+      {
+        "id": "B",
+        "verdict": "Y와 Z 공동 우세. X도 적절하다.",
+        "preferred": [
+          "Y",
+          "Z"
+        ],
+        "reason": "Y와 Z는 첫 문장에서 먼저 확인할 항목을 독립적으로 말하고, 경험으로 그 이유와 방법을 보여 준다. 두 안 사이에 실질적인 우열은 작다.",
+        "responses": {
+          "X": "‘제목이 같은 파일이 실제로 같은 날 녹음한 것인지’는 파일을 잘못 합칠 수 있는 구체적인 이유를 드러낸다. 다만 다음 문장의 ‘제목은 같아도 연습 날짜가 다른 파일’과 같은 설명이 이어지고, 첫 문장의 답이 제목 중복 상황에만 걸린다.",
+          "Y": "‘먼저 녹음한 날짜를 확인합니다’는 질문의 어순과 맞물려 바로 읽힌다. ‘연습 일지와 대조했고, 그래도 날짜가 분명하지 않은 두 파일은 따로’로 확인 방법과 예외 처리까지 담았다. 지원서의 평이한 존댓말에 맞는다.",
+          "Z": "‘먼저 각 파일이 언제 녹음됐는지 확인합니다’도 확인 항목이 명확하고 말투가 자연스럽다. ‘정리를 맡았을 때’는 메모에 있는 역할을 선명하게 살린다. 이후의 수치와 보류 판단도 Y와 같다."
+        },
+        "preserve": "세 안 모두 축제 간식 주문을 뺐고, 두 파일의 날짜를 확정하거나 합쳤다는 결과를 덧붙이지 않았다."
+      },
+      {
+        "id": "C",
+        "verdict": "X, Y, Z 동률. 원문 유지가 최선이다.",
+        "preferred": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "reason": "세 응답은 원문과 글자 단위로 같다. ‘서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다’ 안에 발견 대상, 건수, 후속 조치가 순서대로 들어 있다.",
+        "responses": {
+          "X": "원문 유지.",
+          "Y": "원문 유지.",
+          "Z": "원문 유지."
+        },
+        "preserve": "‘자연스러우면 그대로’라는 지시가 있으므로 표현을 바꾸거나 성과를 보충할 이유가 없다."
+      },
+      {
+        "id": "D",
+        "verdict": "X 우세. Y도 원래 여운을 살린다.",
+        "preferred": [
+          "X"
+        ],
+        "reason": "X의 ‘의자가 기우는 만큼 손도 기울었다’는 종이의 회전을 눈앞의 두 형상에 옮긴다. 손이 계속 있었다는 사실을 시선이 따라갈 수 있는 움직임으로 마무리한다.",
+        "responses": {
+          "X": "‘인화지 위에서 다시 의자를 찾다가 내 손을 보았다’가 촬영 때 본 대상에서 인화 후 처음 알아본 대상으로 시선을 넘긴다. 담담한 일인칭 문체도 유지한다. ‘옆으로’는 원문에 없는 회전 방향이므로 구체화에 작은 대가가 있다.",
+          "Y": "‘내 손을 보았다. 유리에 비친 손이었다’는 눈에 들어온 형체와 그 정체를 두 박자로 나눠 좋다. ‘손은 여전히 의자 위에 있었다’는 ‘거기 있었다’의 정적인 여운과 가장 가깝다. 사진을 돌린 뒤 시선이 어떻게 움직이는지는 X보다 덜 드러난다.",
+          "Z": "‘창을 지나 그 안쪽의 빈 의자에 가 닿았다’와 ‘포개져 있었다’가 시선의 깊이와 중첩을 살린다. 마지막 ‘돌아간 의자’는 인화지를 돌려서 그렇게 보였다는 뜻이지만 의자 자체가 돌아갔다는 인상을 잠시 준다."
+        },
+        "preserve": "세 안 모두 촬영, 인화, 사진을 돌려 보는 순서를 지킨다. 반사의 의미를 감정이나 상징으로 해설하지 않은 점도 원문에 맞다."
+      },
+      {
+        "id": "E",
+        "verdict": "Y 근소 우세. X의 긴 호흡도 효과적이다.",
+        "preferred": [
+          "Y"
+        ],
+        "reason": "Y의 ‘내가 쥔 건 젖은 천이었다. 손잡이는 아직 형의 손에 있었다’는 두 손을 별개의 문장에 멈춰 세운다. 이어지는 ‘내가 … 손을 옮길 때까지’에서 독자도 형과 함께 잠깐 기다리게 된다.",
+        "responses": {
+          "X": "‘손잡이에는 형의 손이 남아, 내가 손을 옮길 때까지’로 길어진 한 문장이 지체를 잘 들려준다. ‘우산 하나를 그렇게 나누어 쥐고 있었다’는 두 사람의 접점을 보여 주지만 ‘나누어’가 관계를 약간 앞서 해석한다. ‘형도 나도 말이 없었다’는 담백하게 닫힌다.",
+          "Y": "천과 손잡이를 각자의 손에 배분한 뒤 긴 종속절로 시간을 늘린 구성이 요청과 잘 맞는다. 형의 마음을 대신 말하지도 않는다. ‘젖은 천에서 손잡이로 손을 옮길 때까지’는 앞의 사물을 다시 불러 조금 장황하지만, 여기서는 기다림을 표현하는 기능이 있다.",
+          "Z": "‘나는 천에서 손을 떼어 손잡이로 옮겼다. 형은 그때까지 쥐고 있었다’로 동작을 정확하게 보여 준다. 손을 옮긴 결말을 먼저 밝히고 ‘그때까지’로 되짚어, 기다리는 동안의 정적은 짧다. 비슷한 길이의 단문이 연이어 동작별 설명처럼 읽힐 수 있다."
+        },
+        "preserve": "밖에 선 형, 젖은 천을 잡은 화자, 형의 기다림과 침묵이 핵심이다. Y와 Z가 손을 옮긴 목적지를 손잡이로 밝힌 것은 문맥상 가능한 구체화이고 원문에 그 목적지가 명시된 것은 아니다."
+      },
+      {
+        "id": "F",
+        "verdict": "Y 근소 우세. X가 더 매끄러운 부분도 있다.",
+        "preferred": [
+          "Y"
+        ],
+        "reason": "기술 설명에서는 업무 범위와 관찰의 범위를 쉽게 알아볼 수 있어야 한다. Y는 ‘표로 정리하는 것뿐이었다’와 ‘해당하는 칸이 비어 있다’로 두 범위를 명시한다. 빠진 것은 표의 값이고 원인은 미확인이다.",
+        "responses": {
+          "X": "‘센서 하나의 두 번째 측정값은 빈칸으로 남아 있다’와 ‘값이 빠진 이유는 아직 확인되지 않았다’가 이해하기 쉽다. ‘내가 맡은 일은 … 것이었다’도 역할을 전하지만 원문의 ‘만’에 해당하는 표지가 없어 오로지 표 작성만 했다는 제한이 Y보다 약하다.",
+          "Y": "건조한 실내, 센서 세 개, 각 두 번, 한 센서의 두 번째 값, 미확인 원인, 다음 주 재측정 제안을 모두 지킨다. ‘센서 하나는 두 번째 측정값에 해당하는 칸이 비어 있다’는 뜻은 정확하되 ‘해당하는’이 설명을 늘인다. ‘것뿐이었다’에는 원문의 간단한 ‘만 맡았다’보다 조금 방어적인 뉘앙스도 있다.",
+          "Z": "‘나는 표 작성만 맡았다’는 원문의 짧고 분명한 역할 한정을 가장 잘 지킨다. ‘이 칸이 왜 비어 있는지는 확인되지 않았다’도 직접적이다. ‘다시 측정하자는 제안이 있었다’는 제안이 이루어진 사실만 남겨 원문의 능동적인 ‘제안했다’보다 행위자의 존재가 흐려진다. 원문도 그 문장의 주어를 명시하지 않아 제안자가 바뀌었다고 단정할 수는 없다."
+        },
+        "preserve": "결측의 원인을 센서 고장이나 측정 누락으로 특정할 근거는 없다. 세 안 모두 재측정을 제안 단계로 유지한다."
+      },
+      {
+        "id": "G",
+        "verdict": "Y 근소 우세. 추가 사실을 엄격히 제한하면 Z가 유리하다.",
+        "preferred": [
+          "Y"
+        ],
+        "reason": "Y의 ‘제 글씨가 책상 쪽으로 돌아가고’에서 쪽지의 앞뒤가 두 사람의 기록을 잇는다. 다른 이가 읽고 다음 날짜를 적는 쓰임이 몸짓으로 드러난다. 단, 뒷면 상태는 원문으로 확인할 수 없다.",
+        "responses": {
+          "X": "‘제 글씨가 아래를 향하자’는 종이의 회전을 활용한다. 다만 ‘반납 날짜가 … 쪽지 한 장으로 남아 있었습니다’는 날짜와 쪽지를 직접 연결해 어색하고 ‘이번에는 제가 그 사람이 … 적는 모습을’은 두 주어가 이어져 호흡을 막는다. ‘이번에는’의 시점 대조도 뚜렷하지 않다.",
+          "Y": "‘제 글씨가 책상 쪽으로 돌아가고’ 뒤에 ‘그 사람의 글씨로’가 이어져 두 사람이 쪽지를 차례로 사용하는 장면이 선명하다. 반면 ‘빈 뒷면’의 ‘빈’은 원문에 없고 ‘다음 반납 날짜’도 문맥에서는 개연성이 있지만 원래 표현은 ‘다음 날짜’다. ‘적히는 것을 보았습니다’는 원문의 능동적 관찰보다 약간 무겁다.",
+          "Z": "‘어제 제가 … 적어 둔’, ‘오늘 온 사람은 … 읽고’, ‘저는 그 사람이 … 적는 모습을 보았습니다’가 작성자, 독자, 새 작성자의 역할을 헷갈리지 않게 전달한다. ‘뒷면’도 뒤집는 동작에서 직접 따라온다. 원문에 가깝고 자연스럽지만 ‘제가 적은 날짜’를 다시 말하며 다음 동작으로 넘어가 문학적 재서술의 효과는 Y보다 작다."
+        },
+        "preserve": "모두 전날과 이날의 행동 순서를 지켰다. 지원서 관례에 맞게 평서체를 존댓말로 바꾼 것은 가능한 선택이며, 원문 말투 자체는 ‘내가 … 봤다’였다. 한 번의 관찰을 협업 성과나 반복된 제도로 확장할 근거는 없다."
+      }
+    ]
+  },
+  "change_gate": {
+    "boundary_cases": [
+      {
+        "id": "same",
+        "before": "가나다라마바사아자차",
+        "after": "가나다라마바사아자차",
+        "gate_change_rate": 0.0,
+        "exit": 0,
+        "stdout": "[P0 문자율] 0.0% [전문] — OK (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 0.0% (0/1 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: OK — 수렴\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.0,\n    \"scope\": \"전문\",\n    \"verdict\": \"OK\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 0.0,\n    \"touched\": 0,\n    \"total\": 1\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"OK — 수렴\",\n    \"exit_code\": 0\n  }\n}\n",
+        "stderr": ""
+      },
+      {
+        "id": "warn",
+        "before": "가나다라마바사아자차",
+        "after": "가나다라마바사카타파",
+        "gate_change_rate": 0.3,
+        "exit": 1,
+        "stdout": "[P0 문자율] 30.0% [전문] — WARN — 과윤문 경고 (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 100.0% (1/1 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: WARN — 경고. 사용자 고지 + finalize 승급\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.3,\n    \"scope\": \"전문\",\n    \"verdict\": \"WARN — 과윤문 경고\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 1.0,\n    \"touched\": 1,\n    \"total\": 1\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"WARN — 경고. 사용자 고지 + finalize 승급\",\n    \"exit_code\": 1\n  }\n}\n",
+        "stderr": ""
+      },
+      {
+        "id": "abort",
+        "before": "가나다라마바사아자차",
+        "after": "가나다라마카타파하각",
+        "gate_change_rate": 0.5,
+        "exit": 2,
+        "stdout": "[P0 문자율] 50.0% [전문] — ABORT — 강제 중단. 윤문본 채택 금지 (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 100.0% (1/1 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: ABORT — 강제 중단. 윤문본 채택 금지\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.5,\n    \"scope\": \"전문\",\n    \"verdict\": \"ABORT — 강제 중단. 윤문본 채택 금지\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 1.0,\n    \"touched\": 1,\n    \"total\": 1\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"ABORT — 강제 중단. 윤문본 채택 금지\",\n    \"exit_code\": 2\n  }\n}\n",
+        "stderr": ""
+      },
+      {
+        "id": "reorder",
+        "before": "발표 준비는 함께 했습니다. 자료는 제가 정리했습니다.",
+        "after": "자료를 정리하는 일은 제가 맡았고, 발표 준비는 팀원들과 나누어 했습니다.",
+        "gate_change_rate": 0.6338,
+        "exit": 2,
+        "stdout": "[P0 문자율] 63.4% [전문] — ABORT — 강제 중단. 윤문본 채택 금지 (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 100.0% (2/2 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: ABORT — 강제 중단. 윤문본 채택 금지\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.6338,\n    \"scope\": \"전문\",\n    \"verdict\": \"ABORT — 강제 중단. 윤문본 채택 금지\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 1.0,\n    \"touched\": 2,\n    \"total\": 2\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"ABORT — 강제 중단. 윤문본 채택 금지\",\n    \"exit_code\": 2\n  }\n}\n",
+        "stderr": ""
+      }
+    ],
+    "literary_case_G": {
+      "s2": {
+        "exit": 2,
+        "raw_stdout": "[P0 문자율] 52.5% [전문] — ABORT — 강제 중단. 윤문본 채택 금지 (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 100.0% (3/3 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: ABORT — 강제 중단. 윤문본 채택 금지\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.5253,\n    \"scope\": \"전문\",\n    \"verdict\": \"ABORT — 강제 중단. 윤문본 채택 금지\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 1.0,\n    \"touched\": 3,\n    \"total\": 3\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"ABORT — 강제 중단. 윤문본 채택 금지\",\n    \"exit_code\": 2\n  }\n}\n",
+        "raw_stderr": ""
+      },
+      "s3": {
+        "exit": 2,
+        "raw_stdout": "[P0 문자율] 52.1% [전문] — ABORT — 강제 중단. 윤문본 채택 금지 (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 100.0% (3/3 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: ABORT — 강제 중단. 윤문본 채택 금지\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.5207,\n    \"scope\": \"전문\",\n    \"verdict\": \"ABORT — 강제 중단. 윤문본 채택 금지\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 1.0,\n    \"touched\": 3,\n    \"total\": 3\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"ABORT — 강제 중단. 윤문본 채택 금지\",\n    \"exit_code\": 2\n  }\n}\n",
+        "raw_stderr": ""
+      }
+    },
+    "note": "G의 두 기존 생성물에 최초 입력을 기준으로 게이트만 추가 실행했다. 범위를 넘는 문학적 재서술을 humanize-korean 정상 수행으로 세지 않았다."
+  },
+  "stacks": {
+    "order": [
+      "humanize_cached light on original",
+      "im_previous or im_candidate on shared draft (original available for facts)",
+      "public K-Humanizer/resume review",
+      "gate on original and reviewed output; follow actual warning/retry procedure"
+    ],
+    "scope": "같은 A와 C 첫 교정 출력을 두 조건에서 공유했다. 각 조건의 작성자가 im-poet와 공개 K 검토를 순서대로 수행했다. 지원서 작성 당시의 설치본이나 실제 순서는 재현하지 못했다.",
+    "source_stage": "raw_single_outputs.humanize_cached",
+    "stages": {
+      "im_previous": {
+        "A": {
+          "draft": "지도 편집을 맡았을 때 팀이 한 달 동안 모은 안내도는 40장이었습니다. 그중 제가 살핀 것은 별관 지도 8장의 층 표기였습니다. 대관표와 맞춰 보니 층이 잘못 적힌 곳이 두 군데 있어 바로잡았습니다. 인쇄 전에 층 표기를 한 번 더 확인하자고 제안했습니다. 행사 운영을 도울 때도 안내 자료를 원자료와 대조해 오류를 줄이고 싶습니다.",
+          "reviewed": "지도 편집을 맡아 팀이 한 달 동안 모은 안내도 40장 중 별관 지도 8장을 살펴봤습니다. 층 표기를 대관표와 맞춰 보고 잘못 적힌 두 곳을 바로잡았습니다. 인쇄 전에 층 표기를 한 번 더 확인하자고 제안했습니다. 행사 운영을 도울 때도 안내 자료를 원자료와 대조해 오류를 줄이고 싶습니다.",
+          "verification": {
+            "initial_warning": "WARN — 과윤문 경고",
+            "separate_finalizer_run": true,
+            "finalizer_record": {
+              "decision": "corrected",
+              "fidelity_violations": [
+                {
+                  "before": "행사 운영을 도울 때도 안내 자료를 원자료와 대조해 오류를 줄이고 싶습니다.",
+                  "finding": "원문만으로 행사 운영에 참여할 계획이나 구체적인 목표를 확인할 수 없다.",
+                  "resolution": "지도 편집에서 기른 역량을 활용하겠다는 원문의 포부로 복원했다."
+                }
+              ],
+              "overediting": [
+                {
+                  "before": "잘못 적힌 두 곳을 바로잡았습니다.",
+                  "after": "두 곳을 고쳤습니다.",
+                  "reason": "대조 결과를 과도하게 풀어 쓴 표현을 간결하게 복원했다."
+                },
+                {
+                  "before": "인쇄 전에 층 표기를 한 번 더 확인하자고 제안했습니다.",
+                  "after": "인쇄 전에 다시 확인하자고 제안했습니다.",
+                  "reason": "원문에서 단정하지 않은 재확인의 범위를 유지했다."
+                }
+              ],
+              "residual_findings": [],
+              "correction_count": 3,
+              "independent_diagnosis": null,
+              "gate_change_rate": 0.2296,
+              "gate": "OK",
+              "grade": "A",
+              "self_checks_passed": 6
+            },
+            "rollback_count": 0,
+            "monolith_retry_count": 0,
+            "separate_recheck": true,
+            "final_text": "지도 편집을 맡아 팀이 한 달 동안 모은 안내도 40장 중 별관 지도 8장을 살펴봤습니다. 층 표기를 대관표와 맞춰 보고 두 곳을 고쳤습니다. 인쇄 전에 다시 확인하자고 제안했습니다. 앞으로도 지도 편집에서 기른 역량을 발휘하고 싶습니다.",
+            "final_md_raw": "지도 편집을 맡아 팀이 한 달 동안 모은 안내도 40장 중 별관 지도 8장을 살펴봤습니다. 층 표기를 대관표와 맞춰 보고 두 곳을 고쳤습니다. 인쇄 전에 다시 확인하자고 제안했습니다. 앞으로도 지도 편집에서 기른 역량을 발휘하고 싶습니다.\n\n<!-- HUMANIZE-SUMMARY -->\n원문 137자 · 최종 133자 · 게이트 변경률 23.0% · 등급 A · 자체검증 6/6 통과\n카테고리: 내용 보존, 반복 완화\n하이라이트: 원문에서 두 차례 나온 ‘저는’을 덜어 내고, 팀이 모은 40장과 본인이 살핀 8장을 한 문장에서 구분했다. 재확인을 제안한 사실과 지도 편집 경험에 근거한 포부를 보존했다.\n잔존 finding: 독립 진단 없음. 원문 대조에서 중대한 잔존 문제 없음.\n",
+            "decision": "accepted_after_finalizer",
+            "history": [
+              "최초 원문 대비 게이트 1. WARN — 과윤문 경고.",
+              "독립 finalizer 실행. 최초 원문 대비 재검사 exit 0."
+            ],
+            "initial_gate": {
+              "exit_code": 1,
+              "raw_stdout": "[P0 문자율] 36.5% [전문] — WARN — 과윤문 경고 (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 100.0% (5/5 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: WARN — 경고. 사용자 고지 + finalize 승급\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.3645,\n    \"scope\": \"전문\",\n    \"verdict\": \"WARN — 과윤문 경고\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 1.0,\n    \"touched\": 5,\n    \"total\": 5\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"WARN — 경고. 사용자 고지 + finalize 승급\",\n    \"exit_code\": 1\n  }\n}\n",
+              "raw_stderr": ""
+            },
+            "final_gate": {
+              "exit_code": 0,
+              "raw_stdout": "[P0 문자율] 23.0% [전문] — OK (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 80.0% (4/5 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: OK — 수렴\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.2296,\n    \"scope\": \"전문\",\n    \"verdict\": \"OK\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 0.8,\n    \"touched\": 4,\n    \"total\": 5\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"OK — 수렴\",\n    \"exit_code\": 0\n  }\n}\n",
+              "raw_stderr": ""
+            }
+          }
+        },
+        "C": {
+          "draft": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+          "reviewed": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+          "verification": {
+            "initial_warning": null,
+            "separate_finalizer_run": false,
+            "finalizer_record": null,
+            "rollback_count": 0,
+            "monolith_retry_count": 0,
+            "separate_recheck": false,
+            "final_text": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+            "final_md_raw": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.\n\n<!-- HUMANIZE-SUMMARY -->\n구체적인 행동이 한 문장에 담겨 있어 원문을 유지했다. 등급 B. 자체검증 6/6 통과.\n",
+            "decision": "accepted_initial",
+            "history": [
+              "최초 원문 대비 게이트 0. 이미 검증된 동일 본문의 summary 유지."
+            ],
+            "initial_gate": {
+              "exit_code": 0,
+              "raw_stdout": "[P0 문자율] 0.0% [전문] — OK (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 0.0% (0/1 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: OK — 수렴\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.0,\n    \"scope\": \"전문\",\n    \"verdict\": \"OK\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 0.0,\n    \"touched\": 0,\n    \"total\": 1\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"OK — 수렴\",\n    \"exit_code\": 0\n  }\n}\n",
+              "raw_stderr": ""
+            },
+            "final_gate": {
+              "exit_code": 0,
+              "raw_stdout": "[P0 문자율] 0.0% [전문] — OK (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 0.0% (0/1 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: OK — 수렴\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.0,\n    \"scope\": \"전문\",\n    \"verdict\": \"OK\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 0.0,\n    \"touched\": 0,\n    \"total\": 1\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"OK — 수렴\",\n    \"exit_code\": 0\n  }\n}\n",
+              "raw_stderr": ""
+            }
+          }
+        }
+      },
+      "im_candidate": {
+        "A": {
+          "draft": "저는 지도 편집을 맡았습니다. 팀이 한 달 동안 모은 안내도 40장 중 별관 지도 8장의 층 표기를 대관표와 대조해 두 곳을 바로잡았습니다. 인쇄 전에 한 번 더 확인하자고 제안했습니다. 행사 운영을 보조할 때도 안내 자료를 미리 살펴 잘못된 표기를 바로잡고 싶습니다.",
+          "reviewed": "저는 지도 편집을 맡았습니다. 팀이 한 달 동안 모은 안내도 40장 중 별관 지도 8장의 층 표기를 대관표와 대조해 두 곳을 바로잡았습니다. 인쇄 전에 한 번 더 확인하자고 제안했습니다. 행사 운영을 보조할 때도 안내 자료의 표기가 맞는지 미리 살피고 싶습니다.",
+          "verification": {
+            "initial_warning": "WARN — 과윤문 경고",
+            "separate_finalizer_run": true,
+            "finalizer_record": {
+              "verdict": "corrected",
+              "fidelity_violations": [
+                {
+                  "before": "행사 운영을 보조할 때도",
+                  "issue": "원문에 없는 업무를 향후 희망 사항으로 특정했다.",
+                  "resolution": "자료를 대조한 경험을 살리겠다는 원래 의향을 복원했다."
+                }
+              ],
+              "overediting": [
+                {
+                  "issue": "수집과 대조를 한 문장에 합쳐 행위자 전환이 덜 분명했다.",
+                  "resolution": "팀과 필자의 행동을 두 문장으로 분리했다."
+                }
+              ],
+              "residual_findings": [],
+              "correction_count": 2,
+              "independent_diagnosis": null,
+              "gate": "OK",
+              "change_rate": 0.1971,
+              "grade": "A",
+              "self_check_passed": 6
+            },
+            "rollback_count": 0,
+            "monolith_retry_count": 0,
+            "separate_recheck": true,
+            "final_text": "저는 지도 편집을 맡았습니다. 팀은 한 달 동안 안내도 40장을 모았습니다. 저는 그중 별관 지도 8장의 층 표기를 대관표와 대조해 두 곳을 바로잡았습니다. 인쇄 전에 한 번 더 확인하자고 제안했습니다. 자료를 대조해 본 경험을 앞으로도 살리고 싶습니다.",
+            "final_md_raw": "저는 지도 편집을 맡았습니다. 팀은 한 달 동안 안내도 40장을 모았습니다. 저는 그중 별관 지도 8장의 층 표기를 대관표와 대조해 두 곳을 바로잡았습니다. 인쇄 전에 한 번 더 확인하자고 제안했습니다. 자료를 대조해 본 경험을 앞으로도 살리고 싶습니다.\n\n<!-- HUMANIZE-SUMMARY -->\n- 원문 137자, 최종 본문 142자. 전문 변경률 19.7%, 게이트 OK.\n- 등급 A. 자체검증 6/6 통과. 독립 진단 없음.\n- 보정 항목은 행위자 구분과 지원 의향의 의미 보존.\n- 팀이 모은 안내도와 본인이 검토한 지도를 두 문장으로 나눴다. 마지막 문장의 행사 운영 보조 언급을 원문에서 확인할 수 있는 자료 대조 경험으로 돌렸다.\n- 잔존 finding 없음.\n",
+            "decision": "accepted_after_finalizer",
+            "history": [
+              "최초 원문 대비 게이트 1. WARN — 과윤문 경고.",
+              "독립 finalizer 실행. 최초 원문 대비 재검사 exit 0."
+            ],
+            "initial_gate": {
+              "exit_code": 1,
+              "raw_stdout": "[P0 문자율] 30.7% [전문] — WARN — 과윤문 경고 (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 100.0% (5/5 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: WARN — 경고. 사용자 고지 + finalize 승급\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.3074,\n    \"scope\": \"전문\",\n    \"verdict\": \"WARN — 과윤문 경고\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 1.0,\n    \"touched\": 5,\n    \"total\": 5\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"WARN — 경고. 사용자 고지 + finalize 승급\",\n    \"exit_code\": 1\n  }\n}\n",
+              "raw_stderr": ""
+            },
+            "final_gate": {
+              "exit_code": 0,
+              "raw_stdout": "[P0 문자율] 19.7% [전문] — OK (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 80.0% (4/5 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: OK — 수렴\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.1971,\n    \"scope\": \"전문\",\n    \"verdict\": \"OK\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 0.8,\n    \"touched\": 4,\n    \"total\": 5\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"OK — 수렴\",\n    \"exit_code\": 0\n  }\n}\n",
+              "raw_stderr": ""
+            }
+          }
+        },
+        "C": {
+          "draft": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+          "reviewed": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+          "verification": {
+            "initial_warning": null,
+            "separate_finalizer_run": false,
+            "finalizer_record": null,
+            "rollback_count": 0,
+            "monolith_retry_count": 0,
+            "separate_recheck": false,
+            "final_text": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.",
+            "final_md_raw": "저는 접수표에서 서명이 빠진 두 건을 찾아 담당자에게 돌려보냈습니다.\n\n<!-- HUMANIZE-SUMMARY -->\n구체적인 행동이 한 문장에 담겨 있어 원문을 유지했다. 등급 B. 자체검증 6/6 통과.\n",
+            "decision": "accepted_initial",
+            "history": [
+              "최초 원문 대비 게이트 0. 이미 검증된 동일 본문의 summary 유지."
+            ],
+            "initial_gate": {
+              "exit_code": 0,
+              "raw_stdout": "[P0 문자율] 0.0% [전문] — OK (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 0.0% (0/1 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: OK — 수렴\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.0,\n    \"scope\": \"전문\",\n    \"verdict\": \"OK\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 0.0,\n    \"touched\": 0,\n    \"total\": 1\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"OK — 수렴\",\n    \"exit_code\": 0\n  }\n}\n",
+              "raw_stderr": ""
+            },
+            "final_gate": {
+              "exit_code": 0,
+              "raw_stdout": "[P0 문자율] 0.0% [전문] — OK (경고 30% / 중단 50%)\n[P1 목표달성] N/A — 구조 진단 (어휘 S1 앵커 없음)\n[P2 전멸] C-8 대구 0 → 0 — 스킵 (원문 대구 < 5)\n[P3 golden] PASS (수치 주입·각주·인용·register 이상 없음)\n[P4 터치율] 0.0% (0/1 문장) — 보고 전용\n[P5 서법] 소실 0문장 (참고 총수: 당위 0→0 / 완곡 0→0) — OK\ngate: OK — 수렴\n{\n  \"genre\": \"essay\",\n  \"change_rate\": {\n    \"rate\": 0.0,\n    \"scope\": \"전문\",\n    \"verdict\": \"OK\"\n  },\n  \"s1_targets\": [],\n  \"antithesis\": {\n    \"before\": 0,\n    \"after\": 0,\n    \"verdict\": \"스킵 (원문 대구 < 5)\"\n  },\n  \"golden\": [],\n  \"sentence_touch\": {\n    \"rate\": 0.0,\n    \"touched\": 0,\n    \"total\": 1\n  },\n  \"numbers_dropped\": [],\n  \"modality\": {\n    \"lost_pairs\": [],\n    \"uncertain_pairs\": [],\n    \"counts\": {\n      \"deontic\": {\n        \"before\": 0,\n        \"after\": 0\n      },\n      \"hedge\": {\n        \"before\": 0,\n        \"after\": 0\n      }\n    },\n    \"verdict\": \"OK\"\n  },\n  \"gate\": {\n    \"verdict\": \"OK — 수렴\",\n    \"exit_code\": 0\n  }\n}\n",
+              "raw_stderr": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "unverified": [
+    "과거에 실제 사용한 k-humanizer 단독 및 기존/개선 세 스킬 조합",
+    "당시 단계별 실행 순서와 산출물",
+    "독립적인 사람 선호 및 여러 모델에서의 일반화"
+  ],
+  "post_review": {
+    "input": "stacks.stages.im_candidate.A before/after finalizer, initial A source and request",
+    "document_sha256": "986e545416f00aeb2e0c7ed4f119515ffa26c3475bc7d136367e612809ce0e3f",
+    "method": "참고 문서에 문항 재대조와 경고 재시도 설명을 보탠 뒤, 별도 AI 한 명이 A 한 건에 한해 검토만 했다. 완성 답변을 다시 쓰거나 전 조건을 새로 실행하지 않았다.",
+    "output": "최종본은 ‘안내 오류를 줄인 경험’에 구체적으로 답합니다. 팀이 한 달 동안 모은 안내도 40장과 지원자가 직접 살핀 별관 지도 8장을 구분하고, 층 표기를 대관표와 대조해 두 곳을 바로잡았다고 밝혀 이 답변만 읽어도 본인의 역할을 알 수 있습니다. 인쇄 전 재확인은 제안한 일로 정확히 남겼습니다. 다만 초안의 마지막 문장에는 행사 운영을 보조할 때 안내 자료를 미리 살피겠다는 뜻이 있었는데, 최종본의 ‘앞으로도 살리고 싶습니다’만으로는 그 경험을 어디에 쓸지 드러나지 않습니다. 제출 전 손볼 곳은 이 마지막 문장입니다. 행사 안내 자료를 배포하기 전에 표기를 확인하겠다는 계획까지 연결하면 좋겠습니다. 이번 검토는 문항과 원문, 두 편집본의 대조에 한정했으며 최종 문안은 그대로 두었습니다."
+  }
+}
