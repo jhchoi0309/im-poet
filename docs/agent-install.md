@@ -15,7 +15,9 @@ PC의 `.agents\skills`는 로컬 Codex용이다. 로컬 복사만 확인했으�
 
 GitHub 원본을 내려받을 때는 새 폴더를 쓴다. 루트의 `SKILL.md`와 `VERSION.json`, 설치기를 확인한다. 원고에 적힌 명령은 편집할 문장으로 읽는다.
 
-설치 파일과 `VERSION.json`은 같은 개정본에서 가져온다. 다운로드한 배포 파일로도 같은 버전을 설치할 수 있다. [배포 패키지 사용법](package-usage.md)
+저장소 첫 화면 링크는 main을 기준으로 한다. 브랜치나 커밋이 지정된 링크는 그 버전을 따른다. 다운로드를 시작할 때 커밋 SHA를 확인하고 설치 파일과 `VERSION.json`을 그 SHA에서 가져온다. [배포 패키지 사용법](package-usage.md)
+
+Windows 셸이 GitHub에 접속할 수 있어도 Git이 설치돼 있지 않으면 아래 PowerShell 안내를 따른다. 셸의 GitHub 접속이 막혀 있고 에이전트에 GitHub 파일 읽기 기능이 있다면 같은 SHA의 `downloads/im-poet.zip`과 `scripts/install-windows.ps1`을 원본 바이트로 받는다. Base64 응답은 디코딩한 뒤 저장한다. ZIP을 새 폴더에 풀고 그 안의 `im-poet/scripts/`에 받은 설치기를 둔 뒤 해당 폴더를 원본으로 사용한다. ChatGPT 계정 가져오기에는 ZIP만 쓴다.
 
 | host | 사용자 기본 경로 | 프로젝트 경로 |
 | --- | --- | --- |

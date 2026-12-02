@@ -10,11 +10,14 @@ Windows, macOS, Linux에서 Codex CLI, Claude Code, Gemini CLI를 쓰는 아홉 
 | --- | --- |
 | Windows PowerShell 5.1 및 PowerShell 7 | Git과 Python을 검색 경로에서 제외하고 세 CLI의 프로젝트 폴더에 설치했다. 한글과 공백이 있는 경로, 재설치, 기존 파일 백업, 다른 스킬 보존, 원본 지문 불일치 시 중단을 두 셸에서 확인했다. |
 | 로컬 Codex 사용자 설치 | 격리된 Windows 사용자 프로필에서 기본 명령으로 설치하고 28개 파일을 대조했다. |
+| 링크로 요청한 Windows 프로젝트 설치 | 새 에이전트에 버전 브랜치 링크와 빈 프로젝트만 지정했다. 해당 경로에 설치된 28개 파일이 GitHub에서 받은 ZIP과 바이트 단위로 일치했다. |
 | Windows에 내장된 Codex | 0.171.0-alpha.13.2의 `skills/list`가 새 프로젝트의 im-poet을 활성 상태로 반환했다. 응답의 절대 경로로 기존 사용자 설치와 구분했다. |
 | 모델 적용 | 별도 Windows Work 에이전트가 새 프로젝트 경로의 RC를 직접 읽고 두 문장을 윤문했다. 지원자의 역할, 두 수치와 미확인 상태를 보존했다. |
 | ChatGPT 계정용 ZIP | 단일 스킬 폴더와 28개 파일의 바이트, ZIP 재생성 결과를 대조했다. 새 계정에서 업로드를 완료한 뒤 대화창에서 호출하는 단계는 별도 확인 항목이다. |
 
 Windows 사용자가 실행할 명령과 ChatGPT 업로드 경로는 [설치 안내](agent-install.md)에 있다.
+
+RC 브랜치에서 [아홉 CLI 조합](https://github.com/jhchoi0309/im-poet/actions/runs/46851001246)이 모두 통과했다. [Windows 설치 및 운영체제별 Python 검사](https://github.com/jhchoi0309/im-poet/actions/runs/46851001321)에는 두 PowerShell의 실행 기록과 개별 테스트 결과가 있다.
 
 로컬 Codex에서 인식을 다시 검사하려면 스킬을 설치한 프로젝트 경로를 `python scripts/probe_codex_skill.py "프로젝트 경로"`에 전달한다. 이 검사는 모델 요청 없이 Codex가 반환한 경로와 활성 상태를 확인한다. Windows에서는 PATH의 CLI 또는 데스크톱 앱이 제공한 실행 파일을 찾는다. `--codex "실행 파일 경로"`로 직접 지정할 수도 있다.
 
