@@ -9,16 +9,15 @@ permissions:
 
 jobs:
   windows-install:
-    name: Native installer on ${{ matrix.shell }}
+    name: Native Windows installers
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shell: [powershell, pwsh]
     steps:
       - uses: actions/checkout@v4
-      - name: Install and update the three local agents without Python or Git
-        shell: ${{ matrix.shell }}
+      - name: Install and update using Windows PowerShell 5.1
+        shell: powershell
+        run: ./tests/windows-install.ps1
+      - name: Install and update using PowerShell 7
+        shell: pwsh
         run: ./tests/windows-install.ps1
 
   validate:
