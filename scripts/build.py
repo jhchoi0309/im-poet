@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 START = "<!-- portable:omit:start -->"
 END = "<!-- portable:omit:end -->"
-SKILL_VERSION = "0.8.2.3"
-REVISED_ON = "2026-12-01"
+SKILL_VERSION = "0.8.2.3rc1"
+REVISED_ON = "2026-12-02"
 
 
 def render(skill: str) -> str:

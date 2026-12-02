@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import queue
+import shutil
 import subprocess
 import threading
 import time
@@ -18,13 +19,29 @@ from build import SKILL_VERSION
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
+    parser.add_argument("--codex", type=Path, help="Path to a Codex executable or Windows npm launcher")
     args = parser.parse_args()
     project = args.project.resolve()
     expected = (project / ".agents/skills/im-poet/SKILL.md").resolve()
     if not expected.is_file():
         parser.error(f"Expected installed skill does not exist: {expected}")
-    command = (["cmd.exe", "/d", "/s", "/c", "codex app-server --stdio"]
-               if os.name == "nt" else ["codex", "app-server", "--stdio"])
+    if args.codex is not None:
+        executable = args.codex.resolve()
+    elif os.name == "nt":
+        on_path = shutil.which("codex.exe") or shutil.which("codex.cmd") or shutil.which("codex.bat")
+        resources = os.environ.get("CODEX_ELECTRON_RESOURCES_PATH")
+        if not on_path and not resources:
+            parser.error("Could not locate Codex. Pass --codex with the path to codex.exe or codex.cmd.")
+        executable = Path(on_path) if on_path else Path(resources) / "codex.exe"
+    else:
+        on_path = shutil.which("codex")
+        if not on_path:
+            parser.error("Could not locate Codex on PATH. Pass --codex with its path.")
+        executable = Path(on_path)
+    if not executable.is_file():
+        parser.error(f"Codex executable does not exist: {executable}")
+    # app-server uses stdio by default, including versions predating the --stdio alias.
+    command = [str(executable), "app-server"]
     proc = subprocess.Popen(command, cwd=project, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE, text=True, encoding="utf-8", bufsize=1)
     messages: queue.Queue = queue.Queue()
@@ -84,7 +101,8 @@ def main() -> int:
                     return 0
         raise RuntimeError("Codex did not report the expected enabled project skill")
     finally:
-        proc.terminate()
+        assert proc.stdin is not None
+        proc.stdin.close()
         try:
             proc.wait(timeout=5)
         except subprocess.TimeoutExpired:

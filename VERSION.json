@@ -1,6 +1,6 @@
 {
   "name": "im-poet",
-  "revised_on": "2026-12-01",
+  "revised_on": "2026-12-02",
   "schema_version": 1,
   "sha256": {
     "SKILL.md": "7f146a90eccfd1084e498a41c2b1b93e5691e5ef531cc3c7c793b95eee633fe6",
@@ -30,5 +30,5 @@
     "scripts/count_text.py": "4b954968cd48ff9ada919fb687cfe2ec9d0d650bd83a128debc009059d826b10",
     "scripts/review_rewrite.py": "588912486e37bee202330eff2ffc152966ff24045c4814c6b907b4dc1b8e53b2"
   },
-  "version": "0.8.2.3"
+  "version": "0.8.2.3rc1"
 }

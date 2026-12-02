@@ -8,6 +8,18 @@ permissions:
   contents: read
 
 jobs:
+  windows-install:
+    name: Native Windows installers
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and update using Windows PowerShell 5.1
+        shell: powershell
+        run: ./tests/windows-install.ps1
+      - name: Install and update using PowerShell 7
+        shell: pwsh
+        run: ./tests/windows-install.ps1
+
   validate:
     strategy:
       fail-fast: false

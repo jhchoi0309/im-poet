@@ -8,3 +8,5 @@
 *.sh text eol=lf
 *.ps1 text eol=lf
 *.bundle -text
+LICENSE text eol=lf
+*.zip binary
